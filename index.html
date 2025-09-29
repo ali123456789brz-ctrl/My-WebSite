@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بیوگرافی برنامه‌نویس</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 157, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(196, 69, 105, 0.1) 0%, transparent 40%),
+                linear-gradient(rgba(255, 107, 157, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 157, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+            animation: gridMove 30s linear infinite;
+            will-change: transform;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(60px, 60px, 0); }
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Kalame:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Estedad:wght@100;200;300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Kalame', 'Vazirmatn', 'Estedad', sans-serif;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Kalame', 'Vazirmatn', sans-serif;
+            font-weight: 700;
+        }
+        
+        .text-content {
+            font-family: 'Vazirmatn', 'Kalame', sans-serif;
+            line-height: 1.8;
+        }
+        
+        .gaming-text {
+            font-family: 'Estedad', 'Kalame', sans-serif;
+            font-weight: 500;
+        }
+        
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #1a1a1a;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #e5e5e5;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-color: #ff6b9d;
+        }
+        
+        .light-theme {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: rgba(0, 0, 0, 0.08);
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --border-color: rgba(0, 0, 0, 0.15);
+            --accent-color: #e91e63;
+        }
+        
+        .light-theme .text-white {
+            color: var(--text-primary) !important;
+        }
+        
+        .light-theme .text-gray-200,
+        .light-theme .text-gray-300 {
+            color: var(--text-secondary) !important;
+        }
+        
+        .light-theme .text-pink-100,
+        .light-theme .text-pink-300 {
+            color: #c2185b !important;
+        }
+        
+        .light-theme .bg-white {
+            background-color: rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        .light-theme .border-white {
+            border-color: var(--border-color) !important;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #2d1b69 0%, #8e44ad 50%, #c44569 100%);
+            position: relative;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 107, 157, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #ff6b9d 0%, #e91e63 50%, #c44569 100%);
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .fade-in-delay-1 { animation-delay: 0.2s; }
+        .fade-in-delay-2 { animation-delay: 0.4s; }
+        .fade-in-delay-3 { animation-delay: 0.6s; }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .typing-animation {
+            border-right: 2px solid #ff6b9d;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #ff6b9d; }
+        }
+        
+        .skill-bar {
+            width: 0%;
+            transition: width 2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-bar.animate {
+            width: var(--width);
+        }
+        
+        .skill-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: skillShine 2s ease-in-out;
+        }
+        
+        .skill-bar.animate::after {
+            animation: skillShine 2s ease-in-out 0.5s;
+        }
+        
+        @keyframes skillShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-slow {
+            animation: pulse 3s infinite;
+        }
+        
+        .float-animation {
+            animation: smoothFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes smoothFloat {
+            0%, 100% { 
+                transform: translateY(0px);
+            }
+            50% { 
+                transform: translateY(-8px);
+            }
+        }
+        
+        .hover-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 107, 157, 0.2);
+            background: linear-gradient(145deg, rgba(255, 107, 157, 0.05), rgba(196, 69, 105, 0.05));
+        }
+        
+        .hover-card:hover {
+            transform: translateY(-25px) scale(1.05);
+            box-shadow: 0 30px 60px rgba(255, 107, 157, 0.4), 0 0 40px rgba(196, 69, 105, 0.3);
+            border-color: rgba(255, 107, 157, 0.6);
+            background: linear-gradient(145deg, rgba(255, 107, 157, 0.1), rgba(196, 69, 105, 0.1));
+        }
+        
+        .hover-icon {
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.3));
+        }
+        
+        .hover-card:hover .hover-icon {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.6));
+        }
+        
+        .geometric-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255, 107, 157, 0.08), rgba(196, 69, 105, 0.08));
+            animation: simpleFloat 8s ease-in-out infinite;
+            will-change: transform;
+        }
+        
+        .geometric-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .geometric-shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 3s;
+            border-radius: 20%;
+        }
+        
+        .geometric-shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 25%;
+            left: 20%;
+            animation-delay: 6s;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            border-radius: 0;
+        }
+        
+        @keyframes simpleFloat {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -15px, 0); }
+        }
+        
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+
+    </style>
+</head>
+<body class="bg-black">
+    <!-- Animated Background -->
+    <div class="animated-bg" id="animatedBg"></div>
+    <!-- Header -->
+    <header class="gradient-bg text-white py-10 sm:py-16 lg:py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="geometric-shape"></div>
+        <div class="geometric-shape"></div>
+        <div class="geometric-shape"></div>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div class="w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32 mx-auto mb-4 sm:mb-6 rounded-full gold-gradient shadow-2xl flex items-center justify-center floating">
+                    <svg class="w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold mb-3 sm:mb-4 fade-in">Ali Barzoei</h1>
+                <p class="text-lg sm:text-xl lg:text-2xl mb-4 sm:mb-6 fade-in fade-in-delay-1 px-4">
+                    <span id="typing-text" class="typing-animation"></span>
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 fade-in fade-in-delay-2 px-4">
+                    <a href="#about" class="gold-gradient text-white px-6 sm:px-8 py-3 rounded-full font-semibold hover:opacity-90 transition duration-300 text-center">درباره من</a>
+                    <a href="#skills" class="border-2 border-pink-400 text-pink-400 px-6 sm:px-8 py-3 rounded-full font-semibold hover:bg-pink-400 hover:text-white transition duration-300 text-center">مهارت‌ها</a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-10 sm:py-16 lg:py-20" style="background-color: var(--bg-primary);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-3 sm:mb-4 fade-in">درباره من</h2>
+                <div class="w-16 sm:w-20 lg:w-24 h-1 gold-gradient mx-auto fade-in fade-in-delay-1"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-start">
+                <div class="fade-in fade-in-delay-2 float-animation w-full bg-white bg-opacity-5 p-6 sm:p-8 rounded-2xl backdrop-blur-sm border border-white border-opacity-10">
+                    <h3 class="text-xl sm:text-2xl lg:text-3xl font-semibold text-white mb-4 sm:mb-6">فرانت‌اند دولوپر</h3>
+                    <p class="text-gray-200 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base lg:text-lg opacity-90 text-content">
+                        من یک فرانت‌اند دولوپر با بیش از ۵ سال تجربه در توسعه رابط‌های کاربری مدرن و تعاملی هستم. علاقه‌مند به ایجاد تجربه‌های کاربری فوق‌العاده و طراحی‌های زیبا.
+                    </p>
+                    <p class="text-gray-200 leading-relaxed text-sm sm:text-base lg:text-lg opacity-90 text-content">
+                        تخصص من در React، Vue.js، JavaScript، TypeScript و CSS/SCSS است. همیشه در تلاش برای یادگیری جدیدترین تکنولوژی‌های فرانت‌اند و ایجاد کدهای تمیز و قابل نگهداری هستم.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 fade-in fade-in-delay-3 w-full">
+                    <div class="text-center p-3 sm:p-4 lg:p-6 hover-card float-animation rounded-xl min-h-[100px] flex flex-col justify-center">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-bold text-pink-300 mb-1 sm:mb-2 hover-icon">50+</div>
+                        <div class="text-pink-100 text-xs sm:text-sm lg:text-base">پروژه تکمیل شده</div>
+                    </div>
+                    <div class="text-center p-3 sm:p-4 lg:p-6 hover-card float-animation rounded-xl min-h-[100px] flex flex-col justify-center">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-bold text-pink-300 mb-1 sm:mb-2 hover-icon">5+</div>
+                        <div class="text-pink-100 text-xs sm:text-sm lg:text-base">سال تجربه</div>
+                    </div>
+                    <div class="text-center p-3 sm:p-4 lg:p-6 hover-card float-animation rounded-xl min-h-[100px] flex flex-col justify-center">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-bold text-pink-300 mb-1 sm:mb-2 hover-icon">30+</div>
+                        <div class="text-pink-100 text-xs sm:text-sm lg:text-base">مشتری راضی</div>
+                    </div>
+                    <div class="text-center p-3 sm:p-4 lg:p-6 hover-card float-animation rounded-xl min-h-[100px] flex flex-col justify-center">
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-bold text-pink-300 mb-1 sm:mb-2 hover-icon">24/7</div>
+                        <div class="text-pink-100 text-xs sm:text-sm lg:text-base">پشتیبانی</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-10 sm:py-16 lg:py-20 bg-gradient-to-br from-purple-900 via-pink-900 to-purple-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-3 sm:mb-4 fade-in">مهارت‌ها</h2>
+                <div class="w-16 sm:w-20 lg:w-24 h-1 gold-gradient mx-auto fade-in fade-in-delay-1"></div>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-6 sm:gap-8">
+                <div class="fade-in fade-in-delay-2 float-animation bg-white bg-opacity-5 p-6 sm:p-8 rounded-2xl backdrop-blur-sm border border-white border-opacity-10">
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">JavaScript / React</span>
+                            <span class="text-pink-400 text-sm sm:text-base">95%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">Vue.js</span>
+                            <span class="text-pink-400 text-sm sm:text-base">90%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">CSS / SCSS</span>
+                            <span class="text-pink-400 text-sm sm:text-base">92%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in fade-in-delay-3 float-animation bg-white bg-opacity-5 p-6 sm:p-8 rounded-2xl backdrop-blur-sm border border-white border-opacity-10">
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">UI/UX Design</span>
+                            <span class="text-pink-400 text-sm sm:text-base">80%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">TypeScript</span>
+                            <span class="text-pink-400 text-sm sm:text-base">88%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">Tailwind CSS</span>
+                            <span class="text-pink-400 text-sm sm:text-base">85%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">Webpack / Vite</span>
+                            <span class="text-pink-400 text-sm sm:text-base">78%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4 sm:mb-6 hover-card p-3 sm:p-4 rounded-lg bg-white bg-opacity-5">
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-white text-sm sm:text-base lg:text-lg">Git / GitHub</span>
+                            <span class="text-pink-400 text-sm sm:text-base">90%</span>
+                        </div>
+                        <div class="bg-black bg-opacity-30 border border-gray-700 rounded-full h-2 sm:h-3">
+                            <div class="skill-bar gold-gradient h-2 sm:h-3 rounded-full" style="--width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaming Blog & Content Section -->
+    <section id="projects" class="py-10 sm:py-16 lg:py-20 relative overflow-hidden" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+        <!-- Animated Gaming Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-32 h-32 bg-gradient-to-br from-pink-400 to-purple-600 rounded-full opacity-10 animate-pulse"></div>
+            <div class="absolute bottom-20 right-10 w-24 h-24 bg-gradient-to-br from-purple-400 to-pink-600 rounded-full opacity-10 animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-500 rounded-full opacity-10 animate-pulse" style="animation-delay: 2s;"></div>
+            <!-- Gaming Icons -->
+            <div class="absolute top-32 right-20 text-4xl opacity-20 animate-bounce" style="animation-delay: 0.5s;">🎮</div>
+            <div class="absolute bottom-32 left-20 text-3xl opacity-20 animate-bounce" style="animation-delay: 1.5s;">🕹️</div>
+            <div class="absolute top-1/2 right-1/3 text-2xl opacity-20 animate-bounce" style="animation-delay: 2.5s;">👾</div>
+        </div>
+        
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10 sm:mb-16">
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-3 sm:mb-4 fade-in">🎮 گیمینگ و محتوا</h2>
+                <div class="w-16 sm:w-20 lg:w-24 h-1 gold-gradient mx-auto fade-in fade-in-delay-1"></div>
+                <p class="text-gray-300 mt-4 text-lg fade-in fade-in-delay-2">دنیای گیم، کد و خلاقیت</p>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                <!-- Blog Posts -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Featured Article -->
+                    <article class="fade-in fade-in-delay-2 bg-gradient-to-br from-purple-900/50 via-pink-900/50 to-purple-800/50 backdrop-blur-sm border border-pink-500/20 rounded-3xl p-6 sm:p-8 hover:border-pink-500/40 transition-all duration-500">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl">
+                                <span class="text-2xl">📝</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white mb-1">آخرین مطالب</h3>
+                                <p class="text-pink-300 text-sm">به‌روزرسانی شده در ۱۴۰۳/۰۹/۱۵</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prose prose-invert max-w-none">
+                            <h4 class="text-lg font-semibold text-white mb-3 gaming-text">🚀 پروژه جدید: سیستم مدیریت گیلد</h4>
+                            <p class="text-gray-200 leading-relaxed mb-4 text-content">
+                                در حال کار روی یک سیستم مدیریت گیلد برای بازی‌های آنلاین هستم. این پروژه شامل:
+                            </p>
+                            <ul class="text-gray-300 space-y-2 mb-4 text-content">
+                                <li>• سیستم رتبه‌بندی اعضا با امتیازدهی پیشرفته</li>
+                                <li>• چت گروهی real-time با WebSocket</li>
+                                <li>• تقویم رویدادها و مسابقات</li>
+                                <li>• آمار و تحلیل عملکرد اعضا</li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-semibold text-white mb-3 mt-6 gaming-text">🎯 بازی‌های مورد علاقه</h4>
+                            <p class="text-gray-200 leading-relaxed mb-4 text-content">
+                                به عنوان یک گیمر، بیشتر وقتم رو صرف این ژانرها می‌کنم:
+                            </p>
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <div class="bg-pink-500/10 border border-pink-500/20 rounded-lg p-3 text-center">
+                                    <span class="text-2xl mb-2 block">⚔️</span>
+                                    <span class="text-pink-300 text-sm font-medium">MMORPG</span>
+                                </div>
+                                <div class="bg-purple-500/10 border border-purple-500/20 rounded-lg p-3 text-center">
+                                    <span class="text-2xl mb-2 block">🏆</span>
+                                    <span class="text-purple-300 text-sm font-medium">Competitive</span>
+                                </div>
+                                <div class="bg-pink-600/10 border border-pink-600/20 rounded-lg p-3 text-center">
+                                    <span class="text-2xl mb-2 block">🧩</span>
+                                    <span class="text-pink-300 text-sm font-medium">Strategy</span>
+                                </div>
+                                <div class="bg-purple-600/10 border border-purple-600/20 rounded-lg p-3 text-center">
+                                    <span class="text-2xl mb-2 block">🎨</span>
+                                    <span class="text-purple-300 text-sm font-medium">Indie</span>
+                                </div>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold text-white mb-3 mt-6 gaming-text">💡 ایده‌های آینده</h4>
+                            <p class="text-gray-200 leading-relaxed text-content">
+                                قراره یک پلتفرم جامع برای گیمرهای ایرانی بسازم که شامل سیستم تیم‌یابی، 
+                                تورنمنت‌های آنلاین و فروشگاه تجهیزات گیمینگ باشه. اگه ایده یا پیشنهادی داری، 
+                                حتماً بهم بگو! 🎮
+                            </p>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <span class="px-3 py-1 bg-gradient-to-r from-pink-500 to-purple-600 text-white text-sm rounded-full font-medium">#گیمینگ</span>
+                            <span class="px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-600 text-white text-sm rounded-full font-medium">#برنامه‌نویسی</span>
+                            <span class="px-3 py-1 bg-gradient-to-r from-pink-600 to-purple-500 text-white text-sm rounded-full font-medium">#وب‌سایت</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Gaming Stats & Info -->
+                <div class="space-y-6">
+                    <!-- Gaming Profile -->
+                    <div class="fade-in fade-in-delay-3 bg-gradient-to-br from-pink-500/10 to-purple-600/10 backdrop-blur-sm border border-pink-500/20 rounded-2xl p-6">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-br from-pink-400 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-2xl">
+                                <span class="text-3xl">🎮</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Gaming Profile</h3>
+                            <p class="text-pink-300 text-sm"></p>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm">Main Games</span>
+                                <span class="text-pink-400 text-sm font-medium">5 Active</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm">Gaming Hours</span>
+                                <span class="text-purple-400 text-sm font-medium" id="gamingHours">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm">Achievements</span>
+                                <span class="text-pink-400 text-sm font-medium" id="achievements">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-300 text-sm">Rank</span>
+                                <span class="text-purple-400 text-sm font-medium">Diamond</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Current Playing -->
+                    <div class="fade-in fade-in-delay-4 bg-gradient-to-br from-purple-500/10 to-pink-600/10 backdrop-blur-sm border border-purple-500/20 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                            Currently Playing
+                        </h3>
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                                <span class="text-2xl">⚔️</span>
+                                <div>
+                                    <div class="text-white font-medium text-sm">Mta</div>
+                                    <div class="text-gray-400 text-xs">Role Play Game</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/5 rounded-lg">
+                                <span class="text-2xl">🔫</span>
+                                <div>
+                                    <div class="text-white font-medium text-sm">Zula</div>
+                                    <div class="text-gray-400 text-xs">Competitive</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gaming Setup -->
+                    <div class="fade-in fade-in-delay-5 bg-gradient-to-br from-pink-600/10 to-purple-500/10 backdrop-blur-sm border border-pink-600/20 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <span class="text-xl">⚡</span>
+                            Gaming Setup
+                        </h3>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">CPU</span>
+                                <span class="text-pink-400">Core i5 9400F</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">GPU</span>
+                                <span class="text-purple-400">RT 580</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">RAM</span>
+                                <span class="text-pink-400">16GB DDR4</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Monitor</span>
+                                <span class="text-purple-400">144Hz QHD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Gaming Stats -->
+            <div class="fade-in fade-in-delay-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-pink-500/10 to-purple-600/10 rounded-2xl backdrop-blur-sm border border-pink-500/20">
+                        <div class="text-2xl sm:text-3xl font-bold text-pink-400 mb-2" id="projectCount">0</div>
+                        <div class="text-gray-300 text-xs sm:text-sm"> Game</div>
+                    </div>
+                    <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-purple-500/10 to-pink-600/10 rounded-2xl backdrop-blur-sm border border-purple-500/20">
+                        <div class="text-2xl sm:text-3xl font-bold text-purple-400 mb-2" id="clientCount">0</div>
+                        <div class="text-gray-300 text-xs sm:text-sm"> Friend Game </div>
+                    </div>
+                    <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-pink-600/10 to-purple-500/10 rounded-2xl backdrop-blur-sm border border-pink-600/20">
+                        <div class="text-2xl sm:text-3xl font-bold text-pink-400 mb-2" id="codeLines">0</div>
+                        <div class="text-gray-300 text-xs sm:text-sm"> Time Play </div>
+                    </div>
+                    <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-purple-600/10 to-pink-500/10 rounded-2xl backdrop-blur-sm border border-purple-600/20">
+                        <div class="text-2xl sm:text-3xl font-bold text-purple-400 mb-2" id="coffeeCount">0</div>
+                        <div class="text-gray-300 text-xs sm:text-sm"> Coffee Sonsumption </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <button id="themeToggle" class="w-14 h-14 bg-gradient-to-br from-pink-500 to-purple-600 text-white rounded-full shadow-2xl hover:scale-110 transition-all duration-300 flex items-center justify-center backdrop-blur-sm border-2 border-white border-opacity-20 hover:shadow-pink-500/50">
+            <span id="themeIcon" class="text-2xl">🌙</span>
+        </button>
+    </div>
+
+    <footer class="py-6 sm:py-8 border-t" style="background-color: var(--bg-primary); border-color: var(--border-color); color: var(--text-primary);">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm sm:text-base">&copy; Ali Barzoei</p>
+        </div>
+    </footer>
+
+    <script>
+        const texts = ['فرانت‌اند دولوپر', ' ', ' ', 'توسعه‌دهنده وب'];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function typeText() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentText.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+            }
+
+            const speed = isDeleting ? 50 : 100;
+            setTimeout(typeText, speed);
+        }
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Animate skill bars
+                    if (entry.target.closest('#skills')) {
+                        const skillBars = entry.target.querySelectorAll('.skill-bar');
+                        skillBars.forEach(bar => {
+                            setTimeout(() => {
+                                bar.classList.add('animate');
+                            }, 500);
+                        });
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            const button = event.target.querySelector('button');
+            const originalText = button.textContent;
+            
+            button.textContent = 'در حال ارسال...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.textContent = 'پیام ارسال شد!';
+                button.style.backgroundColor = '#10B981';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.style.backgroundColor = '';
+                    event.target.reset();
+                }, 2000);
+            }, 1500);
+        }
+
+        // Theme toggle functionality with animation
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        let isLightTheme = false;
+
+        themeToggle.addEventListener('click', () => {
+            // Add rotation animation
+            themeToggle.style.transform = 'scale(0.8) rotate(180deg)';
+            
+            setTimeout(() => {
+                isLightTheme = !isLightTheme;
+                
+                if (isLightTheme) {
+                    document.body.classList.add('light-theme');
+                    themeIcon.textContent = '☀️';
+                } else {
+                    document.body.classList.remove('light-theme');
+                    themeIcon.textContent = '🌙';
+                }
+                
+                themeToggle.style.transform = 'scale(1) rotate(0deg)';
+            }, 150);
+        });
+
+        // Enhanced icon hover effects
+        document.querySelectorAll('.hover-icon').forEach(icon => {
+            icon.addEventListener('mouseenter', () => {
+                icon.style.transform = 'scale(1.2) rotate(10deg)';
+                icon.style.filter = 'drop-shadow(0 0 20px rgba(255, 107, 157, 0.8))';
+            });
+            
+            icon.addEventListener('mouseleave', () => {
+                icon.style.transform = 'scale(1) rotate(0deg)';
+                icon.style.filter = 'drop-shadow(0 0 10px rgba(255, 107, 157, 0.3))';
+            });
+        });
+
+        // Floating animation for theme toggle
+        let floatDirection = 1;
+        setInterval(() => {
+            if (!themeToggle.matches(':hover')) {
+                const currentTransform = themeToggle.style.transform || '';
+                if (!currentTransform.includes('scale(0.8)')) {
+                    themeToggle.style.transform = `translateY(${floatDirection * 2}px)`;
+                    floatDirection *= -1;
+                }
+            }
+        }, 2000);
+
+        // Animated counters for stats
+        function animateCounter(elementId, targetValue, duration = 2000) {
+            const element = document.getElementById(elementId);
+            const startValue = 0;
+            const increment = targetValue / (duration / 16);
+            let currentValue = startValue;
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    element.textContent = targetValue;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(currentValue);
+                }
+            }, 16);
+        }
+
+        // Start counters when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter('projectCount', 12);
+                    animateCounter('clientCount', 28);
+                    animateCounter('codeLines', 8540);
+                    animateCounter('coffeeCount', 156);
+                    animateCounter('gamingHours', 8540);
+                    animateCounter('achievements', 89);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        const statsSection = document.querySelector('#projects .grid.grid-cols-2');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Start typing animation
+        typeText();
+
+
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'986bea58c530dc62',t:'MTc1OTE1MzQ2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
